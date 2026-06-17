@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone - Watch Free Movies, TV Shows & Live TV Online</title>
+    <meta name="description" content="Netflix Clone lets you watch your favorite movies, TV shows, and anime in stunning high quality for free. Experience zero lag, fast loading, and an active watchlist.">
+    <meta name="keywords" content="Netflix Clone, free movies, stream online, tv shows, anime, watch tv, netflix app, streaming aggregator">
+    <meta name="author" content="Kamal">
+    
+    <!-- Google Fonts: Outfit (headings) & Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Premium Header/Navbar -->
+    <header class="navbar" id="main-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="#" class="logo">
+                    <span class="logo-accent">Net</span>flix <span style="font-size: 1rem; font-weight: 300; opacity: 0.7; margin-left: 2px;">Clone</span>
+                </a>
+                <nav class="nav-links">
+                    <a href="#" class="nav-link active" data-category="all">Home</a>
+                    <a href="#" class="nav-link" data-category="movies">Movies</a>
+                    <a href="#" class="nav-link" data-category="tv-shows">TV Shows</a>
+                    <a href="#" class="nav-link" data-category="anime">Anime</a>
+                    <a href="#" class="nav-link" data-category="live">Live TV</a>
+                </nav>
+            </div>
+            <div class="nav-right">
+                <div class="search-bar">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Search movies, shows...">
+                </div>
+                <button class="icon-btn watchlist-trigger" id="watchlist-toggle" title="Watchlist">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span class="badge" id="watchlist-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cinematic Hero Banner -->
+    <section class="hero-banner" id="hero-banner">
+        <div class="hero-backdrop-container">
+            <div class="hero-overlay"></div>
+            <img src="" alt="Hero Backdrop" class="hero-backdrop" id="hero-bg">
+        </div>
+        <div class="hero-content">
+            <div class="hero-meta">
+                <span class="hero-badge" id="hero-type">FEATURED</span>
+                <span class="hero-rating" id="hero-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    <span id="hero-score">9.2</span>
+                </span>
+            </div>
+            <h1 class="hero-title" id="hero-title">Loading...</h1>
+            <p class="hero-description" id="hero-desc">Loading description...</p>
+            <div class="hero-actions">
+                <button class="btn btn-primary" id="hero-play-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Watch Now
+                </button>
+                <button class="btn btn-secondary" id="hero-info-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    More Info
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Sections / Rows -->
+    <main class="main-content" id="main-content">
+        <!-- Watchlist Row (Hidden by default, shown when items added) -->
+        <section class="shelf" id="watchlist-shelf" style="display: none;">
+            <div class="shelf-header">
+                <h2 class="shelf-title">My Watchlist</h2>
+            </div>
+            <div class="slider-container">
+                <button class="slider-arrow arrow-left" aria-label="Scroll Left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <div class="media-grid" id="watchlist-grid"></div>
+                <button class="slider-arrow arrow-right" aria-label="Scroll Right">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Dynamic Content Shelves (Populated via JS) -->
+        <div id="dynamic-shelves"></div>
+    </main>
+
+    <!-- Premium Sliding Watchlist Drawer -->
+    <div class="watchlist-drawer" id="watchlist-drawer">
+        <div class="drawer-header">
+            <h3>My Watchlist</h3>
+            <button class="close-btn" id="close-drawer" aria-label="Close Watchlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="drawer-content" id="drawer-items">
+            <!-- Empty state mockup -->
+            <div class="empty-state">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <p>Your watchlist is empty.</p>
+                <span>Add movies and shows to keep track of them here!</span>
+            </div>
+        </div>
+    </div>
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+
+    <!-- Media Details Interactive Modal -->
+    <div class="modal-overlay" id="details-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-modal" aria-label="Close details">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            
+            <!-- Modal Banner/Video Player Mockup -->
+            <div class="modal-banner">
+                <div class="modal-banner-overlay"></div>
+                <img src="" alt="" class="modal-banner-img" id="modal-img">
+                
+                <!-- Mock Video Player Frame -->
+                <div class="video-player-frame" id="video-frame" style="display: none;">
+                    <button class="player-back-btn" id="stop-player">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        Exit Video
+                    </button>
+                    <!-- Embedded mockup content (styled video loader or actual trailer) -->
+                    <div class="video-loader">
+                        <div class="spinner"></div>
+                        <p>Connecting to secure streaming server...</p>
+                        <span class="video-sub-text">Bypassing restrictions via Netflix Cloud...</span>
+                    </div>
+                </div>
+
+                <div class="modal-banner-content">
+                    <h2 class="modal-title" id="modal-title">Movie Title</h2>
+                    <div class="modal-banner-actions">
+                        <button class="btn btn-primary" id="modal-play-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            Stream Free
+                        </button>
+                        <button class="icon-btn" id="modal-watchlist-btn" title="Add to Watchlist">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Info -->
+            <div class="modal-info-grid">
+                <div class="modal-info-left">
+                    <div class="modal-meta-row">
+                        <span class="modal-badge" id="modal-year">2026</span>
+                        <span class="modal-badge" id="modal-age">16+</span>
+                        <span class="modal-duration" id="modal-duration">2h 15m</span>
+                        <span class="modal-quality">Ultra HD</span>
+                    </div>
+                    <p class="modal-synopsis" id="modal-desc">
+                        A detailed description of the film/show will go here.
+                    </p>
+                </div>
+                <div class="modal-info-right">
+                    <div class="meta-item">
+                        <span class="meta-label">Cast:</span>
+                        <span class="meta-value" id="modal-cast">Actor A, Actor B, Actor C</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Genres:</span>
+                        <span class="meta-value" id="modal-genres">Sci-Fi, Action, Adventure</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Rating:</span>
+                        <span class="meta-value score-text" id="modal-score">8.5/10 (IMDb)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo"><span class="logo-accent">Net</span>flix <span style="font-size: 1rem; font-weight: 300; opacity: 0.7; margin-left: 2px;">Clone</span></a>
+                <p>Enjoy unlimited stream aggregates of movies, series and live channels with our optimized, secure server-bypass systems.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-column">
+                    <h4>Navigation</h4>
+                    <a href="#">Home</a>
+                    <a href="#">Movies</a>
+                    <a href="#">TV Shows</a>
+                    <a href="#">Live TV</a>
+                </div>
+                <div class="link-column">
+                    <h4>Legality</h4>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">DMCA Claims</a>
+                    <a href="#">Mirror Index</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Netflix Clone. Fully Optimized Frontend Interface Design by Kamal.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
